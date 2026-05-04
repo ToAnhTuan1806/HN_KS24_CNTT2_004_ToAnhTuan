@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <th>Tên</th>
+        <th>Hãng</th>
+        <th>Loại</th>
+        <th>Ngày</th>
+        <th>Ảnh</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(list)}">
+        <td colspan="6">Không có dữ liệu</td>
+    </tr>
+
+    <tr th:each="p : ${list}">
+        <td th:text="${p.partName}"></td>
+        <td th:text="${p.manufacturer}"></td>
+        <td th:text="${p.category.name}"></td>
+        <td th:text="${#temporals.format(p.releaseDate,'dd/MM/yyyy')}"></td>
+        <td>
+            <img th:src="@{'/uploads/' + ${p.partImage}}" width="60"/>
+        </td>
+
+        <td>
+            <a th:href="@{/edit/{id}(id=${p.id})}">Sửa</a>
+            <a th:href="@{/delete/{id}(id=${p.id})}" onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+    <a th:if="${currentPage > 0}" th:href="@{/list(page=${currentPage - 1})}">Prev</a>
+
+    <a th:if="${currentPage < totalPages - 1}" th:href="@{/list(page=${currentPage + 1})}">Next</a>
+    <a href="/add">Thêm mới</a>
+</body>
+</html>
